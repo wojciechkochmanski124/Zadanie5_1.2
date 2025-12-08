@@ -34,7 +34,7 @@ class Main {
 
       if (option == 1) {
         try {
-          System.out.print("Podaj nazwisko (lub imię/nazwisko – wg Twojego formatu): ");
+          System.out.print("Podaj imię i nazwisko (imię_nazwisko): ");
           String name = sc.nextLine();
 
           System.out.print("Podaj wiek: ");
