@@ -12,25 +12,40 @@ import java.util.Scanner;
 
 class Main {
   public static void main(String[] args) {
-    try {
-      Service s = new Service();
+    Service s = new Service();
+    Scanner sc = new Scanner(System.in);
 
-      Scanner sc = new Scanner(System.in);
+    while (true) { // menu wyboru
+      System.out.println("\n1 - Dodaj studenta");
+      System.out.println("2 - Pokaż wszystkich studentów");
+      System.out.println("0 - Wyjście");
+      System.out.print("Wybierz opcję: ");
 
-      System.out.println("Podaj imię studenta: ");
-      String name = sc.nextLine();
+      int option = sc.nextInt();
+      sc.nextLine();
 
-      System.out.println("Podaj wiek studenta: ");
-      int age = sc.nextInt();
+      try {
+        if (option == 1) {
+          System.out.print("Podaj imię: ");
+          String name = sc.nextLine();
 
-      s.addStudent(new Student(name, age));
+          System.out.print("Podaj wiek: ");
+          int age = sc.nextInt();
+          sc.nextLine();
 
-      var students = s.getStudents();
-      for (Student current : students) {
-        System.out.println(current.ToString());
+          s.addStudent(new Student(name, age));
+          System.out.println("Dodano studenta.");
+        } else if (option == 2) {
+          var students = s.getStudents();
+          for (Student current : students) {
+            System.out.println(current.ToString());
+          }
+        } else if (option == 0) {
+          break;
+        }
+      } catch (IOException e) {
+        System.out.println("Błąd: " + e.getMessage());
       }
-    } catch (IOException e) {
-      System.out.println("Błąd pliku: " + e.getMessage());
     }
   }
 }
