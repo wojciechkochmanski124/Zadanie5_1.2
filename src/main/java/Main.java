@@ -15,37 +15,62 @@ class Main {
     Service s = new Service();
     Scanner sc = new Scanner(System.in);
 
-    while (true) { // menu wyboru
-      System.out.println("\n1 - Dodaj studenta");
+    while(true) {
+      System.out.println("\n--- MENU ---");
+      System.out.println("1 - Dodaj studenta");
       System.out.println("2 - Pokaż wszystkich studentów");
       System.out.println("0 - Wyjście");
       System.out.print("Wybierz opcję: ");
 
-      int option = sc.nextInt();
-      sc.nextLine();
+      int option = -1;
 
       try {
-        if (option == 1) {
+        option = Integer.parseInt(sc.nextLine());
+      } catch (Exception ex) {
+        System.out.println("Niepoprawny wybór!");
+        continue;
+      }
+
+      if(option == 1) {
+        try {
           System.out.print("Podaj imię: ");
           String name = sc.nextLine();
 
           System.out.print("Podaj wiek: ");
-          int age = sc.nextInt();
-          sc.nextLine();
+          int age = Integer.parseInt(sc.nextLine());
 
-          s.addStudent(new Student(name, age));
-          System.out.println("Dodano studenta.");
-        } else if (option == 2) {
+          System.out.print("Podaj kierunek studiów: ");
+          String field = sc.nextLine();
+
+          s.addStudent(new Student(name, age, field));
+          System.out.println("Student dodany!");
+
+        } catch (Exception e) {
+          System.out.println("Błąd przy dodawaniu studenta!");
+        }
+      }
+      else if(option == 2) {
+        try {
           var students = s.getStudents();
-          for (Student current : students) {
+          if(students.isEmpty()) {
+            System.out.println("Brak zapisanych studentów!");
+          }
+          for(Student current : students) {
             System.out.println(current.ToString());
           }
-        } else if (option == 0) {
-          break;
+        } catch(IOException e) {
+          System.out.println("Błąd odczytu z pliku!");
         }
-      } catch (IOException e) {
-        System.out.println("Błąd: " + e.getMessage());
+      }
+      else if(option == 0) {
+        System.out.println("Zamykanie programu...");
+        break;
+      }
+      else {
+        System.out.println("Nieznana opcja!");
       }
     }
+
+    sc.close();
   }
 }

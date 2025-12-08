@@ -2,23 +2,42 @@ public class Student {
 
   private String Name;
   private int Age;
+  private String Field; 
 
-  public Student(String name, int age) {
+  public Student(String name, int age, String field) { // nowy konstruktor
     Name = name;
     Age = age;
+    Field = field;
   }
 
-  public String GetName() {return Name;}
-  public int GetAge() {return Age;}
+  public String GetName() { return Name; }
+  public int GetAge() { return Age; }
+  public String GetField() { return Field; } 
 
   public String ToString() {
-    return Name + " " + Integer.toString(Age);
+    return Name + " " + Age + " " + Field; 
   }
 
   public static Student Parse(String str) {
-    String[] data = str.split(" ");
-    if(data.length != 2) 
-      return new Student("Parse Error", -1);
-    return new Student(data[0], Integer.parseInt(data[1]));
+    
+    String[] data = str.split(" ", 3); 
+
+    if (data.length < 2) {             
+      return new Student("ParseError", -1, "None");
+    }
+
+    String name = data[0];
+    int age = Integer.parseInt(data[1]);
+
+    String field;
+    if (data.length == 2) {
+      field = " - "; 
+    } else {
+      field = data[2];                 
+    }
+
+    return new Student(name, age, field);
   }
-}
+
+  }
+

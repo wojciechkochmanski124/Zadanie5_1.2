@@ -8,3 +8,7 @@ Darek 20
 Adam 21
 Piotr 19
 Wiktor 24
+Dawid 20 Informatyka
+Bartek 18 Finanse i Rachunkowość
+Karol 20 automatyka, robotyka i systemy sterowania
+Maria 20 Socjologia 
