@@ -1,2 +1,8 @@
 Krzysztof 20
 Janusz 40
+Krzysztof 20
+Janusz 40
+Krzysztof 20
+Janusz 40
+Darek 20
+Adam 21
