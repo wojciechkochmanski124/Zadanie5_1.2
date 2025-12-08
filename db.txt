@@ -1,14 +1,15 @@
-Krzysztof 20
-Janusz 40
-Krzysztof 20
-Janusz 40
-Krzysztof 20
-Janusz 40
-Darek 20
-Adam 21
-Piotr 19
-Wiktor 24
-Dawid 20 Informatyka
-Bartek 18 Finanse i Rachunkowość
-Karol 20 automatyka, robotyka i systemy sterowania
-Maria 20 Socjologia 
+Krzysztof_Kowalski 20
+Janusz_Kowalski 40
+Krzysztof_Kowalski 20
+Janusz_Kowalski 40
+Krzysztof_Kowalski 20
+Janusz_Kowalski 40
+Darek_Kowalski 20
+Adam_Kowalski 21
+Piotr_Kowalski 19
+Wiktor_Kowalski 24
+Dawid_Kowalski 20 Informatyka
+Bartek_Kowalski 18 Finanse i Rachunkowość
+Karol_Kowalski 20 automatyka, robotyka i systemy sterowania
+Maria_Kowalska 20 Socjologia 
+Patryk_Kowalski 19 Informatyka

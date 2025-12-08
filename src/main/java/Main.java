@@ -15,10 +15,11 @@ class Main {
     Service s = new Service();
     Scanner sc = new Scanner(System.in);
 
-    while(true) {
+    while (true) {
       System.out.println("\n--- MENU ---");
       System.out.println("1 - Dodaj studenta");
       System.out.println("2 - Pokaż wszystkich studentów");
+      System.out.println("3 - Pokaż studentów o podanym wieku i nazwisku");
       System.out.println("0 - Wyjście");
       System.out.print("Wybierz opcję: ");
 
@@ -31,9 +32,9 @@ class Main {
         continue;
       }
 
-      if(option == 1) {
+      if (option == 1) {
         try {
-          System.out.print("Podaj imię: ");
+          System.out.print("Podaj nazwisko (lub imię/nazwisko – wg Twojego formatu): ");
           String name = sc.nextLine();
 
           System.out.print("Podaj wiek: ");
@@ -48,25 +49,49 @@ class Main {
         } catch (Exception e) {
           System.out.println("Błąd przy dodawaniu studenta!");
         }
-      }
-      else if(option == 2) {
+      } else if (option == 2) {
         try {
           var students = s.getStudents();
-          if(students.isEmpty()) {
+          if (students.isEmpty()) {
             System.out.println("Brak zapisanych studentów!");
           }
-          for(Student current : students) {
+          for (Student current : students) {
             System.out.println(current.ToString());
           }
-        } catch(IOException e) {
+        } catch (IOException e) {
           System.out.println("Błąd odczytu z pliku!");
         }
-      }
-      else if(option == 0) {
+      } else if (option == 3) {
+        try {
+          System.out.print("Podaj imię i nazwisko do wyszukania (w formacie imię_nazwisko): ");
+          String searchName = sc.nextLine();
+
+          System.out.print("Podaj wiek do wyszukania: ");
+          int searchAge = Integer.parseInt(sc.nextLine());
+
+          var students = s.getStudents();
+          boolean found = false;
+
+          for (Student current : students) {
+            if (current.HasNameAndAge(searchName, searchAge)) {
+              System.out.println(current.ToString());
+              found = true;
+            }
+          }
+
+          if (!found) {
+            System.out.println("Brak studentów o podanym nazwisku i wieku.");
+          }
+
+        } catch (IOException e) {
+          System.out.println("Błąd odczytu z pliku!");
+        } catch (NumberFormatException e) {
+          System.out.println("Niepoprawny wiek!");
+        }
+      } else if (option == 0) {
         System.out.println("Zamykanie programu...");
         break;
-      }
-      else {
+      } else {
         System.out.println("Nieznana opcja!");
       }
     }
