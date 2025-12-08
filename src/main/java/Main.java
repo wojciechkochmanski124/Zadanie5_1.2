@@ -20,7 +20,8 @@ class Main {
       System.out.println("1 - Dodaj studenta");
       System.out.println("2 - Pokaż wszystkich studentów");
       System.out.println("3 - Pokaż studentów o podanym wieku i nazwisku");
-      System.out.println("4 - Filtrowanie studentów po przedziale wiekowym"); 
+      System.out.println("4 - Filtrowanie studentów po przedziale wiekowym");
+      System.out.println("5 - Wyświetl liczbę studentów w bazie"); 
       System.out.println("0 - Wyjście");
       System.out.print("Wybierz opcję: ");
 
@@ -92,7 +93,7 @@ class Main {
           System.out.println("Niepoprawny wiek!");
         }
       }
-      else if(option == 4) { 
+      else if(option == 4) {
         try {
           System.out.print("Podaj minimalny wiek: ");
           int minAge = Integer.parseInt(sc.nextLine());
@@ -118,6 +119,14 @@ class Main {
           System.out.println("Błąd odczytu z pliku!");
         } catch (NumberFormatException e) {
           System.out.println("Niepoprawny wiek!");
+        }
+      }
+      else if(option == 5) { 
+        try {
+          var students = s.getStudents();
+          System.out.println("Liczba studentów w bazie: " + students.size());
+        } catch (IOException e) {
+          System.out.println("Błąd odczytu z pliku!");
         }
       }
       else if(option == 0) {
