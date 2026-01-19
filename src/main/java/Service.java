@@ -43,44 +43,57 @@ public class Service {
     }
 
     public void addStudent(Student student) throws IOException {
-        var f = new FileWriter("db.txt", true);
-        var b = new BufferedWriter(f);
+        try (FileWriter f = new FileWriter("db.txt", true);
+             BufferedWriter b = new BufferedWriter(f)) {
 
-        String line = student.ToString();
-        String encrypted = encrypt(line);
+            String line = student.ToString();
+            String encrypted = encrypt(line);
 
-        b.append(encrypted);
-        b.newLine();
-        b.close();
+            b.append(encrypted);
+            b.newLine();
+        }
     }
 
     public Collection<Student> getStudents() throws IOException {
         var ret = new ArrayList<Student>();
-        var f = new FileReader("db.txt");
-        var reader = new BufferedReader(f);
-        String line;
 
-        while (true) {
-            line = reader.readLine();
-            if (line == null)
-                break;
+        try (FileReader f = new FileReader("db.txt");
+             BufferedReader reader = new BufferedReader(f)) {
 
-            if (line.trim().isEmpty()) {
-                continue;
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+
+                String decrypted = decrypt(line);
+                ret.add(Student.Parse(decrypted));
             }
-
-            String decrypted = decrypt(line);
-            ret.add(Student.Parse(decrypted));
         }
 
-        reader.close();
         return ret;
     }
 
     public Student findStudentByName(String name) throws IOException {
-        FileReader f = new FileReader("db.txt");
-        BufferedReader reader = new BufferedReader(f);
+        try (FileReader f = new FileReader("db.txt");
+             BufferedReader reader = new BufferedReader(f)) {
 
-        String line;
-        while ((line = reader.readLine()) != null) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
 
+                String decrypted = decrypt(line);
+                Student student = Student.Parse(decrypted);
+
+                // Porównanie imienia ignorując wielkość liter i białe znaki
+                if (student.GetName().trim().equalsIgnoreCase(name.trim())) {
+                    return student;
+                }
+            }
+        }
+
+        return null;
+    }
+}
