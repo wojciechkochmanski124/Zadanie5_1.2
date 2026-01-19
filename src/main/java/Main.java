@@ -1,12 +1,3 @@
-/*
-Kod bazowy programu Commit4_0: 
-• Program dodaje do prostej bazy danych (pliku db.txt) dane odnośnie Studentów.
-• Studenci dodawani są w klasie Main.
-• Wszyscy studenci są wypisywani na końcu klasy Main.
-• Klasa Service obsługuje odczyt i zapis do pliku bazy danych.
-• Klasa Student reprezentuje pojedynczego studenta (Imię, Wiek).
-*/
-
 import java.io.IOException;
 import java.util.Scanner;
 
@@ -23,6 +14,7 @@ class Main {
             System.out.println("3 - Pokaż studentów o podanym wieku i nazwisku");
             System.out.println("4 - Filtrowanie studentów po przedziale wiekowym");
             System.out.println("5 - Wyświetl liczbę studentów w bazie");
+            System.out.println("6 - Znajdź studenta po imieniu i nazwisku");
             System.out.println("0 - Wyjście");
             System.out.print("Wybierz opcję: ");
 
@@ -132,6 +124,23 @@ class Main {
                 try {
                     var students = s.getStudents();
                     System.out.println("Liczba studentów w bazie: " + students.size());
+                } catch (IOException e) {
+                    System.out.println("Błąd odczytu z pliku!");
+                }
+            }
+            else if (option == 6) {
+                try {
+                    System.out.print("Podaj imię i nazwisko studenta do wyszukania: ");
+                    String name = sc.nextLine();
+
+                    Student found = s.findStudentByName(name);
+
+                    if (found != null) {
+                        System.out.println("Znaleziono studenta: ");
+                        System.out.println(found.ToString());
+                    } else {
+                        System.out.println("Nie znaleziono studenta o podanym imieniu i nazwisku.");
+                    }
                 } catch (IOException e) {
                     System.out.println("Błąd odczytu z pliku!");
                 }
